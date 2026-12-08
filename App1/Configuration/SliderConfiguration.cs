@@ -18,7 +18,7 @@ namespace App1.Configuration
                 new Slider
                 {
                     Id = 1,
-                    Title = "Welcome to Eterna",
+                    Title = "Welcome to <span>Eterna</span>",
                     Description = "Discover the beauty of our products and services.",
                     ButtonLink = "/products",
                     ImageUrl = "assets/img/hero-carousel/hero-carousel-1.jpg"

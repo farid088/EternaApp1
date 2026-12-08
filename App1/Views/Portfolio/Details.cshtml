@@ -1,0 +1,67 @@
+@model App1.Models.Portfolio
+
+@{
+    ViewData["Title"] = Model.Name;
+    var fallbackImageNumber = ((Model.Id - 1) % 12) + 1;
+    var fallbackImage = $"~/assets/img/portfolio/portfolio-{fallbackImageNumber}.webp";
+}
+
+<div class="page-title" data-aos="fade">
+    <div class="container">
+        <nav class="breadcrumbs">
+            <ol>
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Portfolio" asp-action="Index">Portfolio</a></li>
+                <li class="current">@Model.Name</li>
+            </ol>
+        </nav>
+        <h1>@Model.Name</h1>
+    </div>
+</div>
+
+<section class="portfolio-details section">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-8">
+                <div class="row gy-4">
+                    @if (Model.Images.Count > 0)
+                    {
+                        foreach (var image in Model.Images)
+                        {
+                            <div class="col-md-6">
+                                <a href="@Url.Content(image.ImageUrl)" class="glightbox" data-gallery="portfolio-details-gallery">
+                                    <img src="@Url.Content(image.ImageUrl)" class="img-fluid" alt="@Model.Name">
+                                </a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-12">
+                            <img src="@Url.Content(fallbackImage)" class="img-fluid" alt="@Model.Name">
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="portfolio-info">
+                    <h3>@Model.Name</h3>
+                    <ul>
+                        <li><strong>Category</strong>: @Model.Category.Name</li>
+                        <li><strong>Project</strong>: @Model.Name</li>
+                    </ul>
+                </div>
+
+                <div class="portfolio-description">
+                    <h2>About this project</h2>
+                    <p>@Model.Description</p>
+                </div>
+
+                <a asp-controller="Portfolio" asp-action="Index" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> Back to Portfolio
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
